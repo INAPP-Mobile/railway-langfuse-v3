@@ -2,6 +2,10 @@
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/langfuse-v3)
 
+![Langfuse trace view](assets/screenshot.png)
+
+*Screenshot from the upstream Langfuse project.*
+
 Langfuse is an open-source LLM observability platform — the self-hosted alternative to LangSmith. It gives you tracing, metrics, evals, and prompt management for your LLM applications in one place.
 
 ## About Hosting
