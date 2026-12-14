@@ -1,4 +1,4 @@
-FROM langfuse/langfuse:3.227
+FROM langfuse/langfuse:4.98.0@sha256:20a501766b7b0d06e4f6f00482a6481f27d292889749918f8e504ca0041842ed
 
 # Langfuse web service - port 3000.
 # Wrap the base image's entrypoint with an ENCRYPTION_KEY compatibility
@@ -7,11 +7,11 @@ FROM langfuse/langfuse:3.227
 USER root
 COPY --chmod=0755 entrypoint-shim.sh /usr/local/bin/entrypoint-shim
 
-USER nextjs
+USER 1001
 ENTRYPOINT ["dumb-init", "--", "/usr/local/bin/entrypoint-shim", "./web/entrypoint.sh"]
-CMD ["/bin/sh", "-c", "node ./web/server.js --keepAliveTimeout 110000"]
+CMD ["/bin/sh", "-c", "if [ -n \"$NEXT_PUBLIC_LANGFUSE_CLOUD_REGION\" ]; then exec node --import dd-trace/initialize.mjs ./web/server.js; else exec node ./web/server.js; fi"]
 
-ARG CACHE_BUST=9
+ARG CACHE_BUST=10
 RUN echo "cache bust $(date)" > /tmp/cache-bust.txt
 
 EXPOSE 3000

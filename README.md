@@ -10,7 +10,7 @@ Langfuse is an open-source LLM observability platform — the self-hosted altern
 
 ## About Hosting
 
-This template deploys the production Langfuse v3 stack on Railway as a 6-service application:
+This template deploys the production Langfuse v4.98.0 stack on Railway as a 6-service application:
 
 | Service | Purpose |
 |---------|---------|
@@ -87,6 +87,20 @@ All environment variables are managed by Railway. On first deploy:
 | **Total** | **~2.2 GB** | **~$8.50** |
 
 ## Updating
+
+> **Major upgrade warning (v3 → v4):** Langfuse v4 uses a new observations-first
+> data model. Fresh installs need no migration. If you are upgrading an existing
+> v3 deployment, back up PostgreSQL and ClickHouse first, confirm all v3
+> background migrations have finished, and read the upstream
+> [v3 → v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4)
+> before redeploying. In the v4 default (`events_only`) write mode, old SDKs
+> (Python SDK v2 and older, JS/TS SDK v3 and older) are rejected and the legacy
+> ingestion/read APIs return errors — upgrade producers to Python SDK v4+ /
+> JS/TS SDK v5+ (or native OpenTelemetry), or set
+> `LANGFUSE_MIGRATION_V4_WRITE_MODE=dual` on both langfuse-web and
+> langfuse-worker before upgrading to keep v3 ingestion working during the
+> transition. There is no automatic downgrade back to v3 once the v4 schema
+> migrations have run.
 
 To update Langfuse, redeploy with the new image tag. Database migrations run automatically on startup.
 
