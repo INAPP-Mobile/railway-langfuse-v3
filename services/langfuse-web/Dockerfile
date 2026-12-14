@@ -8,10 +8,14 @@ USER root
 COPY --chmod=0755 entrypoint-shim.sh /usr/local/bin/entrypoint-shim
 
 USER 1001
+# Bind dual-stack: Next standalone binds $HOSTNAME (replica hostname, IPv4-only)
+# by default, so Railway VM-runtime IPv6 healthchecks/domain proxy cannot reach
+# port 3000 and the deploy fails its healthcheck. :: listens on IPv6+IPv4.
+ENV HOSTNAME=::
 ENTRYPOINT ["dumb-init", "--", "/usr/local/bin/entrypoint-shim", "./web/entrypoint.sh"]
 CMD ["/bin/sh", "-c", "if [ -n \"$NEXT_PUBLIC_LANGFUSE_CLOUD_REGION\" ]; then exec node --import dd-trace/initialize.mjs ./web/server.js; else exec node ./web/server.js; fi"]
 
-ARG CACHE_BUST=10
+ARG CACHE_BUST=11
 RUN echo "cache bust $(date)" > /tmp/cache-bust.txt
 
 EXPOSE 3000
