@@ -5,13 +5,14 @@ FROM langfuse/langfuse-worker:4.98.0@sha256:b1bfe08d18ca8e5347e21750228a0440e917
 # internal-only; Railway does not healthcheck it.
 USER root
 COPY --chmod=0755 entrypoint-shim.sh /usr/local/bin/entrypoint-shim
+COPY ensure-bucket.js /usr/local/bin/ensure-bucket.js
 
 USER 1001
 ENTRYPOINT ["dumb-init", "--", "/usr/local/bin/entrypoint-shim", "./worker/entrypoint.sh"]
 CMD ["node", "worker/dist/index.js"]
 
 ENV PORT=3030
-ARG CACHE_BUST=10
+ARG CACHE_BUST=11
 RUN echo "cache bust $(date)" > /tmp/cache-bust.txt
 
 EXPOSE 3030

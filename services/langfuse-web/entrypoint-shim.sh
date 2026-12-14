@@ -14,4 +14,8 @@ if [ -n "$ENCRYPTION_KEY" ] && [ "${#ENCRYPTION_KEY}" -lt 63 ]; then
   fi
   export ENCRYPTION_KEY="$H"
 fi
+# Create the S3 bucket if missing (see ensure-bucket.js); non-fatal.
+if command -v node >/dev/null 2>&1 && [ -f /usr/local/bin/ensure-bucket.js ]; then
+  node /usr/local/bin/ensure-bucket.js || true
+fi
 exec "$@"
