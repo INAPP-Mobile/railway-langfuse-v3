@@ -1,4 +1,4 @@
-FROM langfuse/langfuse:4.98.0@sha256:20a501766b7b0d06e4f6f00482a6481f27d292889749918f8e504ca0041842ed
+FROM langfuse/langfuse:4.101.0@sha256:4992628a2ba61e49224819c66a7de2aac7a0c7255ee51e1023ee492480ca0a47
 
 # Langfuse web service - port 3000.
 # Wrap the base image's entrypoint with an ENCRYPTION_KEY compatibility
